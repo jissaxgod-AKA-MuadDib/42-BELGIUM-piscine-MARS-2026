@@ -1,0 +1,1252 @@
+Chapitre IV : ex00 ft_putchar
+Affiche un caractère sur la sortie standard pris en paramètre à la place de c grace au pointeur dans la fonction write
+#include <unistd.h>
+void ft_putchar(char c)
+{
+write(1, &c, 1);
+}
+
+Le premier 1 correspond à la sortie standard (mon écran/terminal).
+Le &c lui donne l'adresse mémoire de la lettre.
+Le dernier 1 lui dit de ne lire qu'un seul octet à partir de cette adresse (la taille exacte d'un char).
+
+
+
+
+
+
+Chapitre IV : ex00 ft_putchar
+Affiche un caractère sur la sortie standard pris en paramètre à la place de c grace au pointeur dans la fonction write
+#include <unistd.h>
+void ft_putchar(char c)
+{
+write(1, &c, 1);
+}
+
+Le premier 1 correspond à la sortie standard (mon écran/terminal).
+Le &c lui donne l'adresse mémoire de la lettre.
+Le dernier 1 lui dit de ne lire qu'un seul octet à partir de cette adresse (la taille exacte d'un char).
+
+Chapitre V : ex01 ft_print_alphabet
+Affiche l’alphabet dans l’ordre croissant, sur une seule ligne en minuscule
+En C, les caractères (char) sont en réalité stockés sous forme de petits nombres entiers correspondants à leur code ASCII. Comme l'alphabet minuscule se suit parfaitement en mémoire (de 97 pour 'a' jusqu'à 122 pour 'z'), on peut utiliser les opérateurs mathématiques comme <= et ++ pour naviguer d'une lettre à l'autre sans avoir à écrire toutes les lettres à la main
+#include <unistd.h>
+void ft_print_alphabet(void)
+{
+char letter;
+letter = ‘a’;
+while(letter <= ‘z’)
+{
+write(1, &letter, 1);
+letter++;
+}
+}
+
+Chapitre VI : ex02 ft_print_reverse_alphabet
+Imprime l’alphabet de z à a en minuscule, sur une seule ligne.
+On initialise la variable à 'z' (qui vaut 122 en ASCII).
+On change la condition du while pour continuer tant que la lettre est supérieure ou égale à 'a' (>=).
+On utilise l'opérateur de décrémentation -- pour reculer d'une lettre à chaque tour de boucle (122, 121, 120... jusqu'à 97).
+#include <unistd.h>
+void ft_print_reverse_alphabet(void)
+{
+char letter;
+letter = ‘z’;
+while( letter >= ‘a’)
+{
+write(1, &letter, 1);
+letter--;
+}
+}
+
+
+
+
+Chapitre VII : ex03 ft_print_numbers
+Affiche tous les chiffres de 0 à 9 dans l'ordre croissant, sur une seule ligne.
+L'explication technique : Tout comme les lettres, les chiffres sont rangés de manière consécutive dans la table ASCII.
+	•	 •	Le caractère '0' a pour valeur 48.
+	•	 •	Le caractère '9' a pour valeur 57. Comme ils se suivent, on peut utiliser une boucle qui commence à '0' et s'incrémente jusqu'à '9'.
+#include <unistd.h>
+void ft_print_numbers(void) 
+{
+char digit;
+digit = ‘0’
+while (digit <= ‘9’)
+{
+write(1, &digit, 1);
+digit++;
+}
+}
+
+
+
+
+
+Chapitre VIII : ex04 ft_is_negative
+Affiche 'N' si l'entier passé en paramètre est négatif, ou 'P' s'il est positif ou nul.
+Notes techniques pour la fiche :
+	•	 •	Le Paramètre : La fonction reçoit un nombre entier (int n). C'est sur ce nombre que l'on va faire le test.
+	•	 •	La Condition : On utilise if pour vérifier si n est strictement inférieur à 0.
+	•	 •	L'Alternative : On utilise else pour gérer tous les autres cas (0 et les nombres positifs).
+	•	 •	Affichage : On utilise write pour afficher un seul caractère à la fois ('N' ou 'P').
+
+	#include <unistd.h>
+	void	ft_is_negative(int n)
+	{
+	if (n < 0)
+	{
+	write(1, "N", 1);
+	}
+	else
+	{
+	write(1, "P", 1);
+	}
+	}
+
+
+
+Chapitre X : ex06 ft_print_comb2
+Affiche toutes les combinaisons de deux nombres (chaque nombre allant de 00 à 99) dans l'ordre croissant. Exemple : 00 01, 00 02, ..., 00 99, 01 02, ..., 98 99.
+Notes techniques pour la fiche :
+	•	 •	Deux Nombres : On ne gère plus 3 chiffres individuels, mais deux entiers (appelons-les a et b).
+	•	 •	L'ordre : Pour respecter l'ordre croissant, il faut toujours que a < b.
+	•	 •	L'affichage : Chaque nombre doit être affiché sur deux chiffres. Si un nombre est plus petit que 10 (ex: 5), on doit afficher un 0 avant (ex: 05).
+	•	 ◦	Pour afficher les dizaines : (n / 10) + '0'
+	•	 ◦	Pour afficher les unités : (n % 10) + '0'
+	•	 •	Séparateurs : Un espace entre les deux nombres, et une virgule + un espace entre les combinaisons.
+#include <unistd.h>
+void	ft_putchar(char c)
+{
+	write(1, &c, 1);
+}
+
+void	ft_print_comb2(void)
+{
+	int	a;
+	int	b;
+
+	a = 0;
+	while (a <= 98)
+	{
+		b = a + 1;
+		while (b <= 99)
+		{
+			ft_putchar((a / 10) + '0');
+			ft_putchar((a % 10) + '0');
+			ft_putchar(' ');
+			ft_putchar((b / 10) + '0');
+			ft_putchar((b % 10) + '0');
+			if (!(a == 98 && b == 99))
+			{
+				ft_putchar(',');
+				ft_putchar(' ');
+			}
+			b++;
+		}
+		a++;
+	}
+}
+
+La logique à retenir pour ta fiche :
+	•	 •	Le passage à l'Int : Contrairement aux exercices précédents où l'on incrémentait des char ('0', '1'...), ici on utilise des int (0, 1, 2...). C'est beaucoup plus simple pour gérer les nombres au-delà de 9.
+	•	 •	La décomposition décimale : C'est la technique reine pour afficher un nombre avec write.
+	•	 ◦	n / 10 : On isole le chiffre des dizaines (ex: 42 / 10 = 4).
+	•	 ◦	n % 10 : On isole le reste, donc l'unité (ex: 42 % 10 = 2).
+	•	 ◦	+ '0' : On ajoute 48 (le code ASCII de zéro) pour transformer notre chiffre mathématique en caractère affichable.
+	•	 •	Le démarrage de B (b = a + 1) : C'est l'astuce qui évite les doublons. Si a vaut 05, b commencera à 06. On est certain de ne jamais tester 05 05 ou 05 04, respectant ainsi l'ordre croissant strict demandé par le sujet.
+	•	 •	La condition d'arrêt du séparateur : On identifie la toute dernière combinaison possible (98 99). Tant que a n'est pas 98 OU que b n'est pas 99, on continue de poser la virgule et l'espace.
+
+
+
+
+
+
+Chapitre IV : ex00 ft_ft
+Le but : Créer une fonction qui prend un pointeur sur un entier (int *) en paramètre et donne à cet entier la valeur 42.
+Le Pointeur (int *) : Au lieu de recevoir une simple valeur, la fonction reçoit l'adresse mémoire où se trouve le nombre.
+La Déréférenciation (*ptr) : Pour accéder à la "boîte" (la valeur) rangée à cette adresse, on utilise l'étoile.
+	•	 •	ptr = l'adresse (ex: 0x123abc)
+	•	 •	*ptr = ce qu'il y a dedans.
+L'assignation : En écrivant *ptr = 42;, tu ne modifies pas le pointeur lui-même, mais la valeur qui se trouve à l'adresse pointée.
+
+#include <unistd.h>
+void ft_ft(int *nbr)
+{
+*nbr = 42
+}
+
+
+Chapitre V : ex01 ft_ultimate_ft
+Donner la valeur 42 à l'entier pointé par un pointeur... de pointeur... (9 fois en tout !).
+Notes techniques pour la fiche :
+	•	 •	Le concept : On a un pointeur qui pointe vers un pointeur, qui pointe vers un pointeur... jusqu'à arriver enfin à l'entier final.
+	•	 •	La notation : En C, chaque étoile * représente un niveau de profondeur. Pour 9 niveaux, on aura 9 étoiles : int *********nbr.
+	•	 •	Déréférencer : Pour atteindre l'entier tout au bout de la chaîne et lui donner la valeur 42, on utilise également les 9 étoiles dans l'instruction.
+
+	•	 •	void ft_ultimate_ft(int *********nbr)
+{
+*********nbr = 42;
+}
+
+
+
+
+
+Chapitre VI : ex02 ft_swap
+Le but : Échanger les valeurs de deux entiers dont les adresses sont passées en paramètres.
+Notes techniques pour la fiche :
+	•	 •	Le problème : Si tu essaies de faire *a = *b puis *b = *a, tu vas perdre la valeur d'origine de a. Elle sera écrasée par celle de b.
+	•	 •	La solution (Variable temporaire) : Il faut une "boîte" intermédiaire pour stocker temporairement la valeur de a pendant qu'on fait l'échange.
+	•	 •	Le processus :
+	1.	 1	On stocke la valeur de a dans tmp.
+	2.	 2	On met la valeur de b dans a.
+	3.	 3	On met la valeur de tmp (l'ancien a) dans b.
+
+void	ft_swap(int *a, int *b)
+{
+int tmp;
+tmp = *a;
+a* = *b;
+*b = tmp;
+}
+
+Chapitre VII : ex03 ft_div_mod
+Le but : Diviser deux nombres (a par b) et ranger le résultat de la division dans un endroit, et le reste (le modulo) dans un autre.
+Notes techniques pour la fiche :
+	•	 •	Les entrées : Deux entiers classiques, a (le dividende) et b (le diviseur).
+	•	 •	Les sorties : Deux pointeurs, div et mod. On n'utilise pas return, on va directement écrire les résultats aux adresses indiquées par ces pointeurs.
+	•	 •	Calculs :
+	•	 ◦	La division entière se fait avec l'opérateur /.
+	•	 ◦	Le reste de la division (modulo) se fait avec l'opérateur %
+
+void	ft_div_mod(int a, int b, int *div, int *mod)
+{
+if(b != 0)
+{
+*div = a / b;
+*mod = a % b;
+}
+}
+
+Chapitre VIII : ex04 ft_ultimate_div_mod
+Le but : Diviser la valeur pointée par a par la valeur pointée par b. Ranger le quotient dans a et le reste dans b.
+Notes techniques pour la fiche :
+	•	 •	Économie de variables : Contrairement à l'exercice précédent, on écrase les valeurs d'origine.
+	•	 •	Le piège à éviter : Si tu écris *a = *a / *b; en premier, tu modifies la valeur de a. Si tu fais ensuite *b = *a % *b;, le calcul du modulo sera faux car il utilisera le nouveau a (le quotient) au lieu de l'ancien !
+	•	 •	La solution : Il faut utiliser une variable temporaire (tmp) pour stocker le résultat de la division, ou calculer le modulo en premier.
+
+void ft_ultimate_div_mod(int *a, int *b)
+{
+Int div;
+Int mod;
+if (*b != 0)
+div = *a/*b
+mod = *a%*b;
+*a = div;
+*b = mod;
+}
+
+La logique à retenir pour la fiche :
+	•	 •	La protection des données : Imagine que *a = 10 et *b = 3.
+	•	 ◦	Si tu fais *a = *a / *b en premier, *a devient 3.
+	•	 ◦	Si tu fais ensuite *b = *a % *b, tu calcules 3 % 3, ce qui donne 0.
+	•	 ◦	C'est faux ! Le vrai modulo de 10 % 3 est 1.
+	•	 ◦	Utiliser div et mod comme tampons permet de garder les valeurs 10 et 3 intactes jusqu'au dernier moment.
+	•	 •	L'économie de pointeurs : Ici, on n'a pas besoin de 4 arguments comme dans l'exercice précédent (ft_div_mod). On réutilise les "boîtes" existantes. C'est une gestion de mémoire plus agressive et efficace.
+	•	 •	Le réflexe if (*b != 0) : En C, diviser par zéro provoque un "Floating point exception" (crash immédiat). Même si le sujet ne le demande pas explicitement, c'est une excellente habitude de protéger ton code.
+
+
+
+
+Chapitre IX : ex05 ft_putstr
+Le but : Afficher une chaîne de caractères passée en paramètre sur la sortie standard.
+Notes techniques pour la fiche :
+	•	 •	La chaîne de caractères : En C, une chaîne est un tableau de caractères qui se termine toujours par un caractère invisible appelé "null terminator" : \0.
+	•	 •	Le Pointeur (char *str) : Le paramètre str pointe sur le tout premier caractère de la chaîne.
+	•	 •	Le parcours : On utilise une boucle pour lire les caractères un par un et les afficher avec write, jusqu'à ce qu'on tombe sur le \0.
+#include <unistd.h>
+void ft_putstr(char *str)
+{
+int i;
+i = 0;
+
+if(! str)
+return;
+while(str[i] != ‘\0’)
+{
+write(1, &str[i], 1);
+i++;
+}
+}
+
+
+Comme on l'a vu pour ft_putchar, write ne veut pas la lettre elle-même, mais l'endroit où elle est rangée.
+	•	 •	str[i] est la valeur (ex: 'H').
+	•	 •	&str[i] est l'adresse de cette valeur.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapitre X : ex06 ft_strlen
+Le but : Compter le nombre de caractères dans une chaîne (sans compter le \0 final) et renvoyer ce nombre.
+Notes techniques :
+	•	 •	On parcourt la chaîne exactement comme dans ft_putstr.
+	•	 •	Au lieu d'afficher, on incrémente un compteur.
+	•	 •	À la fin, on retourne (return) la valeur du compteur.
+
+int ft_strlen(char *str)
+{
+int i;
+i = 0;
+while(str[i] != ‘\0’)
+{
+i++;
+}
+return (i);
+}
+
+
+
+
+Chapitre IV : ex00 ft_strcpy
+Le but : Copier le contenu de la chaîne src (source) dans la chaîne dest (destination), incluant le caractère \0 final.
+
+Notes techniques pour la fiche :
+	•	 •	Le principe : On parcourt src caractère par caractère et on écrit chaque caractère dans dest au même index.
+	•	 •	Le \0 (Crucial) : La boucle s'arrête quand elle rencontre le \0 de src, mais il ne faut pas oublier de l'ajouter manuellement à la fin de dest. Sans cela, dest ne sera pas une chaîne de caractères valide.
+	•	 •	Valeur de retour : La fonction doit retourner l'adresse de la chaîne de destination (dest).
+
+char	*ft_strcpy(char *dest, char *src)
+{
+	int	i;
+
+	i = 0;
+	while (src[i] != '\0')
+	{
+		dest[i] = src[i];
+		i++;
+	}
+	dest[i] = '\0';
+	return (dest);
+}
+
+
+Comme on l'a vu avec les pointeurs, il y a une différence entre la boîte en mémoire (l'adresse) et ce qu'il y a dedans (la valeur). Dans cette fonction, on manipule directement le contenu des boîtes, une par une :
+	•	 •	src[i] est la valeur lue (ex: la lettre 'H' de la chaîne source).
+	•	 •	dest[i] est la boîte de destination où l'on va ranger cette lettre.
+	•	 •	En écrivant dest[i] = src[i], on prend la lettre de la source et on la photocopie dans la case correspondante de la destination.
+Pourquoi rajouter dest[i] = '\0' à la fin ?
+	•	 •	La condition du while (src[i] != '\0') fait que la boucle s'arrête pile poil avant de copier le caractère nul de la source.
+	•	 •	Si on s'arrête là, dest contient bien les lettres (ex: 'H', 'e', 'l', 'l', 'o'), mais n'a pas son panneau "FIN".
+	•	 •	L'instruction dest[i] = '\0' vient placer manuellement ce caractère pour clôturer la chaîne et éviter que l'ordinateur ne lise n'importe quoi par la suite.
+
+
+Chapitre V : ex01 ft_strncpy
+Le but : Copier au maximum n caractères de la chaîne src vers la chaîne dest. Règle d'or (man strncpy) : Si la chaîne src est plus courte que n, le reste de la destination doit être rempli avec des caractères \0 jusqu'à atteindre exactement le nombre n.
+char *ft_strncpy(char *dest, char *src, unsigned int n)
+{
+unsigned int i;
+i=0;
+while(i<n && src[i] != ‘\0’)
+{
+dest[i] = src[i];
+i++;
+}
+while(i < n)
+{
+dest[i] = ‘\0’;
+i++;
+}
+return (dest);
+}
+
+La logique à retenir pour la fiche :
+Ici, on manipule toujours nos "boîtes" en mémoire, mais le boss nous a imposé un quota strict : n. C'est le nombre maximum exact de boîtes qu'on a le droit de modifier dans la destination.
+	•	 •	La première boucle (La photocopieuse) : On prend la valeur de la boîte src[i] et on la copie dans la boîte dest[i]. On s'arrête dès qu'on tombe sur le panneau \0 de la source, OU dès qu'on a atteint notre quota n.
+	•	 •	La deuxième boucle (Le remplissage obligatoire) : C'est LA grande différence avec strcpy classique. Imagine que tu dois remplir 10 boîtes (n = 10), mais que le mot source est "Chat" (seulement 4 lettres). Il te reste 6 boîtes vides sur ton quota ! La règle stricte du C impose de remplir toutes ces boîtes restantes uniquement avec des \0. C'est exactement le rôle de ce deuxième while.
+Le grand piège du \0 avec strncpy : Si le mot source est plus grand ou égal à n (ex: copier "Bonjour" avec n = 4), la première boucle va s'arrêter pile à 4 lettres ("Bonj"). La deuxième boucle ne s'exécutera pas car on a déjà atteint le quota. Résultat ? Ma  haîne dest n'aura pas de panneau \0 à la fin ! C'est le comportement normal de cette fonction, mais c'est un piège classique à retenir quand tu devras l'utiliser plus tard dans d'autres projets.
+
+Chapitre VI : ex02 ft_str_is_alpha
+Le but : Vérifier si une chaîne de caractères ne contient que des lettres de l'alphabet (minuscules ou majuscules).
+	•	 •	Si la chaîne est 100% alphabétique (ou vide), la fonction renvoie 1.
+	•	 •	S'il y a le moindre caractère intrus (chiffre, espace, ponctuation...), elle renvoie 0.
+int	ft_str_is_alpha(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if ((str[i] < 'A' || str[i] > 'Z') && (str[i] < 'a' || str[i] > 'z'))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	La mécanique du videur : La boucle lit la chaîne case par case. Le if agit comme un filtre strict.
+	•	 •	Comprendre la condition :
+	•	 ◦	(str[i] < 'A' || str[i] > 'Z') vérifie si le caractère est en dehors de l'alphabet majuscule.
+	•	 ◦	Le && (ET) relie cette condition à la suivante.
+	•	 ◦	(str[i] < 'a' || str[i] > 'z') vérifie s'il est aussi en dehors de l'alphabet minuscule.
+	•	 ◦	Si ces deux conditions sont vraies en même temps, c'est que notre caractère est un chiffre, un espace ou un symbole. On renvoie 0 direct.
+Pourquoi c'est optimisé ? Dès que la fonction trouve un ' ' (espace) ou un '1', le return (0) casse la boucle et la fonction s'arrête. On ne perd pas de temps à lire la fin d'une longue phrase si elle est déjà invalide dès le début.
+
+
+
+
+
+
+
+
+Chapitre VI : ex03 ft_str_is_numeric
+Le but : Vérifier si une chaîne de caractères ne contient que des chiffres (de '0' à '9').
+	•	 •	Renvoie 1 si la chaîne est 100% numérique (ou si elle est vide).
+	•	 •	Renvoie 0 au moindre caractère intrus (lettre, espace, ponctuation...).
+
+int	ft_str_is_numeric(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] < '0' || str[i] > '9')
+		{
+			return (0);
+		}
+		i++;
+	}
+	return (1);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	Le filtre unique : Contrairement à l'alphabet qui a deux blocs (majuscules et minuscules), les chiffres se suivent tous dans la table ASCII (de la position 48 pour '0' à la position 57 pour '9'). On a donc besoin que d'une seule condition if.
+	•	 •	Le piège classique ('0' vs 0) : Attention à bien mettre les guillemets simples autour de '0' et '9'.
+	•	 ◦	Si tu écris str[i] < 0, tu cherches la valeur mathématique 0 (qui correspond au caractère \0).
+	•	 ◦	Si tu écris str[i] < '0', l'ordinateur comprend "cherche le caractère 0", ce qui correspond à la valeur ASCII 48.
+	•	 •	L'optimisation : Comme pour is_alpha, on cherche la faute. Dès qu'on trouve un 'A' ou un espace, la condition (str[i] < '0' || str[i] > '9') devient vraie, on fait un return (0) et la fonction s'arrête instantanément.
+
+
+
+
+
+
+
+Chapitre VI : ex04 ft_str_is_lowercase
+Le but : Vérifier si une chaîne de caractères ne contient que des lettres minuscules (de 'a' à 'z').
+	•	 •	Renvoie 1 si la chaîne est 100% en minuscules (ou vide).
+	•	 •	Renvoie 0 dès qu'il y a un autre caractère (majuscule, chiffre, espace, etc.).
+
+int	ft_str_is_lowercase(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (!(str[i] >= 'a' && str[i] <= 'z'))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	La fenêtre de tir : C'est exactement le même code que ft_str_is_numeric, on a juste décalé notre "fenêtre" de vérification sur la table ASCII. Au lieu de regarder entre 48 ('0') et 57 ('9'), on regarde entre 97 ('a') et 122 ('z').
+	•	 •	L'exclusion stricte : Si on croise un 'A' (majuscule), sa valeur ASCII est 65. Comme 65 est plus petit que 97 ('a'), la condition str[i] < 'a' devient vraie. Le programme fait un return (0) et s'arrête. Le videur a bien fait son travail !
+	•	 •	La constante de la chaîne vide : Encore une fois, si str est vide (""), le premier caractère est directement \0. On n'entre pas dans le while, on saute au return (1). Ça marche à tous les coups.
+
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex05 ft_str_is_uppercase
+Le but : Vérifier si une chaîne de caractères ne contient que des lettres majuscules (de 'A' à 'Z').
+	•	 •	Renvoie 1 si la chaîne est 100% en majuscules (ou vide).
+	•	 •	Renvoie 0 au moindre intrus (minuscule, chiffre, espace, etc.).
+int	ft_str_is_uppercase(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (!(str[i] >= 'A' && str[i] <= 'Z'))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	Le filtre majuscule : Notre "fenêtre de tir" se trouve maintenant entre les valeurs ASCII 65 ('A') et 90 ('Z'). Tout ce qui est en dessous de 65 (comme les chiffres ou les espaces) ou au-dessus de 90 (comme les minuscules) fait basculer la condition dans le vrai, et déclenche le return (0).
+	•	 •	Le copié-collé intelligent : Tu as dû le remarquer, les exercices is_numeric, is_lowercase et is_uppercase ont exactement la même structure. Seules les lettres dans le if changent. C'est la beauté du C : quand tu as compris un "pattern" (un modèle de code), tu peux l'appliquer partout.
+	•	 •	La chaîne vide : La règle d'or reste la même. Une chaîne vide "" passe à travers la boucle while sans jamais y entrer et atterrit sagement sur le return (1).
+
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex06 ft_str_is_printable
+Le but : Vérifier si une chaîne de caractères ne contient que des caractères imprimables (c'est-à-dire visibles, y compris l'espace).
+	•	 •	Renvoie 1 si la chaîne est 100% imprimable (ou vide).
+	•	 •	Renvoie 0 si on trouve un caractère de contrôle invisible (comme un retour à la ligne \n, une tabulation \t, ou la touche Delete).
+int	ft_str_is_printable(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (!(str[i] >= 32 && str[i] <= 126))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	L'intervalle imprimable : Regarde une table ASCII. Le tout premier caractère que tu peux "imprimer" sur ton écran, c'est l'espace (valeur 32, noté ' '). Le tout dernier caractère classique affichable, c'est le tilde (valeur 126, noté '~').
+	•	 •	Les intrus invisibles : Tout ce qui se trouve entre 0 et 31 (les tabulations, les bips sonores, les sauts de ligne) ainsi que le 127 (DEL) sont considérés comme non-imprimables. C'est exactement ce que notre if intercepte.
+	•	 •	La lisibilité du code : Tu pourrais écrire if (str[i] < 32 || str[i] > 126), ça marcherait parfaitement. Mais utiliser ' ' et '~' montre au correcteur (et à la Norminette) que tu as bien compris qu'on manipule des caractères et non de simples mathématiques.
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex07 ft_strupcase
+Le but : Parcourir une chaîne de caractères et transformer toutes les lettres minuscules en majuscules. Les autres caractères (chiffres, ponctuation, ou lettres déjà en majuscules) ne doivent pas être modifiés. La fonction doit renvoyer la chaîne modifiée.
+
+char	*ft_strupcase(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] >= 'a' && str[i] <= 'z')
+			str[i] -= 32;
+		i++;
+	}
+	return (str);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	Le filtre sélectif : Notre if vérifie si le caractère est entre 'a' et 'z'. C'est super important ! Si on n'avait pas ce if, la fonction essaierait de transformer des espaces ou des chiffres, ce qui donnerait des caractères complètement aléatoires et illisibles. On ne touche que aux minuscules.
+	•	 •	La magie du "- 32" (La table ASCII) : En C, chaque caractère est un nombre.
+	•	 ◦	La lettre 'a' vaut 97.
+	•	 ◦	La lettre 'A' vaut 65.
+	•	 ◦	La différence entre les deux ? 32 (97 - 65 = 32).
+	•	 ◦	Cette règle s'applique à tout l'alphabet ! Pour passer d'une minuscule à une majuscule, il suffit de "reculer" de 32 cases dans la table ASCII en faisant une simple soustraction : str[i] = str[i] - 32.
+	•	 •	La modification "In-Place" (Sur place) : Contrairement à strcpy où l'on copiait d'une boîte A vers une boîte B, ici on prend la valeur dans la boîte, on lui soustrait 32, et on range le nouveau résultat dans la même boîte.
+
+
+
+
+
+
+
+Chapitre VI : ex08 ft_strlowcase
+Le but : Parcourir une chaîne de caractères et transformer toutes les lettres majuscules en minuscules. Les autres caractères (chiffres, ponctuation, ou lettres déjà en minuscules) ne doivent pas être touchés. Renvoie la chaîne modifiée.
+   
+char	*ft_strlowcase(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		if (str[i] >= 'A' && str[i] <= 'Z')
+			str[i] += 32;
+		i++;
+	}
+	return (str);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	Le filtre inversé : Cette fois-ci, notre if cible la fourchette des majuscules ('A' à 'Z'). C'est notre filet de sécurité.
+	•	 •	L'addition magique (+= 32) : Dans la table ASCII, l'alphabet minuscule est rangé après l'alphabet majuscule.
+	•	 ◦	'A' vaut 65.
+	•	 ◦	'a' vaut 97.
+	•	 ◦	Pour passer de 65 à 97, on ajoute simplement 32. L'opérateur += est un super raccourci en C pour écrire str[i] = str[i] + 32. C'est plus propre et plus rapide à lire !
+	•	 •	Pourquoi le if est vital : Imagine qu'on n'ait pas mis le if et qu'on fasse += 32 sur un simple espace (qui vaut 32 en ASCII). 32 + 32 = 64. Le caractère 64, c'est l'arobase @. Sans le if, ton texte "Hello World" se transformerait en "hello@world" !
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex09 ft_strcapitalize
+Le but : Mettre en majuscule la première lettre de chaque mot, et forcer toutes les autres lettres en minuscules. Règle d'or : Un mot est une suite de caractères alphanumériques (lettres et chiffres). Tout le reste (espaces, ponctuation, symboles) sert de séparateur.
+
+char	*ft_strcapitalize(char *str)
+{
+	int	i;
+	int	new_word;
+
+	i = 0;
+	new_word = 1;
+	while (str[i] != '\0')
+	{
+		if ((str[i] >= 'a' && str[i] <= 'z') || (str[i] >= 'A' && str[i] <= 'Z')
+			|| (str[i] >= '0' && str[i] <= '9'))
+		{
+			if (new_word && (str[i] >= 'a' && str[i] <= 'z'))
+				str[i] -= 32;
+			else if (!new_word && (str[i] >= 'A' && str[i] <= 'Z'))
+				str[i] += 32;
+			new_word = 0;
+		}
+		else
+			new_word = 1;
+		i++;
+	}
+	return (str);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	L'interrupteur (new_word) : C'est la clé de l'algorithme ! C'est ce qu'on appelle un "flag" (drapeau) ou un booléen en programmation.
+	•	 ◦	S'il est sur 1 (ON), la prochaine lettre croisée deviendra une majuscule.
+	•	 ◦	S'il est sur 0 (OFF), on touche à rien (ça restera en minuscule).
+	•	 •	Le passage en force (L'étape 1) : Au lieu de faire des if ultra complexes pour savoir si une lettre au milieu d'un mot est une majuscule mal placée, on triche intelligemment. Dès qu'on croise une majuscule, on la force en minuscule (+= 32). Ensuite, c'est l'étape 2 qui décidera si on doit la repasser en majuscule (si c'est le début du mot). C'est beaucoup plus facile à coder !
+	•	 •	La définition d'un mot (L'étape 2) : Qu'est-ce qui désactive notre interrupteur ? Ce sont les lettres et les chiffres.
+	•	 ◦	Si la boucle croise un '4' par exemple, new_word passe à 0. Ainsi, si la suite est "42mots", le 'm' ne sera pas mis en majuscule (car il est collé au '2', c'est donc le même "mot").
+	•	 ◦	Dès qu'on tombe dans le else (on croise un espace, un -, un @...), on remet l'interrupteur sur 1 pour préparer le terrain pour le mot suivant.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex10 ft_strlcpy
+Le but : Copier la chaîne src dans dest de manière 100% sécurisée.
+	•	 •	On lui donne la taille totale de la destination (size).
+	•	 •	Elle copie au maximum size - 1 caractères pour être certaine de garder la dernière place pour le \0.
+	•	 •	Elle renvoie la taille de la chaîne source qu'elle a essayé de copier (la longueur de src).
+unsigned int	ft_strlcpy(char *dest, char *src, unsigned int size)
+{
+	unsigned int	src_len;
+	unsigned int	i;
+
+	src_len = 0;
+	while (src[src_len] != '\0')
+		src_len++;
+	i = 0;
+	if (size > 0)
+	{
+		while (src[i] != '\0' && i < (size - 1))
+		{
+			dest[i] = src[i];
+			i++;
+		}
+		dest[i] = '\0';
+	}
+	return (src_len);
+}
+
+La logique à retenir pour la fiche :
+	•	 •	Le size - 1 (La réservation VIP) : La variable size représente le nombre total de boîtes dans dest. Si tu as 5 boîtes, tu ne peux y mettre que 4 lettres, car la 5ème boîte est réservée au \0. C'est pour ça que la boucle s'arrête à i < (size - 1).
+	•	 •	La sécurité absolue (if size > 0) : Et si on te demande de copier dans une zone de taille 0 ? Le code vérifie ça. Si size est 0, on ne rentre pas dans le if, on ne copie rien et on ne force pas de \0. Ça évite le fameux crash (Segfault).
+	•	 •	Pourquoi renvoyer src_len ? : C'est le coup de génie de cette fonction (inventée par les développeurs d'OpenBSD). Elle te renvoie la taille qu'elle voulait copier.
+	•	 ◦	Exemple : Ta boîte dest fait 5 cases. Tu veux y copier "Bonjour" (7 lettres). La fonction va copier "Bonj" + \0, mais elle va renvoyer 7.
+	•	 ◦	L'avantage : En lisant ce "7", le programmeur sait immédiatement que son mot a été coupé, car 7 est plus grand que la taille de sa boîte (5).
+
+
+Chapitre IV : ex00 ft_strcmp
+Le but : Comparer deux chaînes de caractères (s1 et s2) pour vérifier si elles sont strictement identiques.
+	•	 •	Si elles sont identiques, la fonction renvoie 0.
+	•	 •	S'il y a une différence, elle renvoie la différence mathématique (en code ASCII) entre les deux premiers caractères qui ne correspondent pas.
+
+int	ft_strcmp(char *s1, char *s2)
+{
+	int	i;
+
+	i = 0;
+	while (s1[i] == s2[i] && s1[i] != '\0')
+	{
+		i++;
+	}
+	return (s1[i] - s2[i]);
+}
+
+La logique à retenir pour la fiche :
+Pour comprendre strcmp, imagine que tu es un inspecteur qualité qui vérifie deux tapis roulants en même temps.
+	•	 •	L'avancée synchronisée (Le while) : Tu as le droit d'avancer au carton suivant (i++) uniquement si deux conditions sont remplies :
+	1.	 1	Tu n'es pas arrivé au bout du premier tapis (s1[i] != '\0').
+	2.	 2	Le contenu du carton de la ligne 1 est exactement le même que celui de la ligne 2 (s1[i] == s2[i]).
+	•	 •	Le moment de l'arrêt : Dès que l'une de ces deux règles n'est plus respectée (soit un mot est plus court, soit une lettre est différente), la boucle s'arrête immédiatement. L'index i reste figé sur l'endroit précis de la rupture.
+	•	 •	Le calcul final (Le return) : La fonction ne dit pas juste "vrai" ou "faux". Elle te dit "qui est le plus lourd" selon l'ordre alphabétique du C (la table ASCII).
+	1.	 1	Si la lettre de s1 est un 'C' (67) et s2 est un 'A' (65), elle renvoie 2 (67 - 65). Le nombre est positif, donc s1 est plus "grand".
+	2.	 2	Si les mots sont identiques, la boucle s'arrête sur les deux \0 finaux (qui valent tous les deux 0). Le calcul fait donc 0 - 0, et renvoie 0 !
+	•	 •	La sécurité (unsigned char) : Comme on l'avait vu pour strncmp, c'est une exigence stricte du manuel officiel du C. Si tu compares des caractères spéciaux ou des accents (qui ont des codes ASCII étendus), l'ordinateur peut les lire comme des nombres négatifs et fausser le calcul. Le (unsigned char) force la lecture en entier positif.
+
+Chapitre V : ex01 ft_strncmp
+Le but : Comparer les caractères de deux chaînes (s1 et s2), mais en s'arrêtant au maximum après n caractères.
+	•	 •	Si elles sont identiques jusqu'à n, on renvoie 0.
+	•	 •	Dès qu'il y a une différence, on renvoie la différence mathématique (en ASCII) entre les deux premiers caractères qui ne correspondent pas.
+
+int	ft_strncmp(char *s1, char *s2, unsigned int n)
+{
+	unsigned int	i;
+
+	i = 0;
+	// 1. Règle de sécurité : si on nous demande de comparer 0 caractère
+	if (n == 0)
+		return (0);
+		
+	// 2. On avance tant que :
+	// - On n'est pas à la fin de s1
+	// - ET les boîtes s1 et s2 sont identiques
+	// - ET on n'a pas atteint l'avant-dernière boîte de notre quota 'n'
+	while (s1[i] != '\0' && s1[i] == s2[i] && i < n - 1)
+	{
+		i++;
+	}
+	
+	// 3. On renvoie la différence sur la dernière boîte inspectée
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+}
+
+La logique à retenir pour la fiche :
+Ici, on est des inspecteurs qualité. On a deux tapis roulants de boîtes (s1 et s2) et on doit vérifier si le contenu des boîtes correspond exactement, mais on n'a le droit d'inspecter que n boîtes maximum.
+	•	 •	La condition de sécurité (if n == 0) : Si le boss nous dit d'inspecter 0 boîte, on ne cherche pas à comprendre : on renvoie 0 (zéro différence trouvée).
+	•	 •	Le triple contrôle du while : Pour avoir le droit de passer à la boîte suivante (i++), il faut que trois conditions soient réunies :
+	1.	 1	s1[i] != '\0' : On n'est pas arrivé au bout du premier tapis.
+	2.	 2	s1[i] == s2[i] : Le contenu des deux boîtes actuelles est strictement identique.
+	3.	 3	i < n - 1 : On n'a pas encore atteint notre quota d'inspection. (Pourquoi - 1 ? Parce que si on est à l'avant-dernière boîte autorisée, on s'arrête de boucler pour pouvoir comparer et renvoyer le résultat de la toute dernière boîte sur la ligne du return !)
+Le grand secret de la norme (le unsigned char) : Quand on trouve une différence (ex: s1 a un 'A' et s2 a un 'B'), on doit soustraire leurs valeurs. Mais le manuel officiel du C (man strncmp) exige que cette comparaison se fasse sur des caractères non signés. On force donc l'ordinateur à lire la boîte comme un entier positif avec le "cast" (unsigned char). C'est vital pour que mon code ne plante pas si on teste tes fonctions avec des accents ou des caractères spéciaux !
+
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex02 ft_strcat
+Le but : Coller (concaténer) la chaîne src à la fin de la chaîne dest. La fonction va avancer jusqu'à la fin de dest pour repérer son \0 final, l'écraser en y ajoutant tous les caractères de src, puis remettre un nouveau \0 tout à la fin du nouveau mot. Elle renvoie la chaîne de destination modifiée.
+
+char	*ft_strcat(char *dest, char *src)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	j = 0;
+	while (dest[i] != '\0')
+	{
+		i++;
+	}
+	while (src[j] != '\0')
+	{
+		dest[i] = src[j];
+		i++;
+		j++;
+	}
+	dest[i] = '\0';
+	return (dest);
+}
+
+La logique à retenir pour la fiche :
+Pour comprendre strcat, l'analogie du train est parfaite : tu as un train de marchandises (dest) en gare, et tu veux y attacher des wagons supplémentaires (src).
+	•	 •	L'étape de repérage (le premier while) : On parcourt les boîtes de dest une par une (i++) en cherchant le panneau de fin \0. L'objectif est de stopper notre index i exactement sur la boîte qui contient ce fameux \0.
+	•	 •	L'étape d'assemblage (le deuxième while) : Maintenant que i est positionné à la fin de dest, on commence à lire la première boîte de la source avec un nouvel index (j = 0).
+	•	 ◦	On écrase l'ancien panneau \0 de dest avec la première lettre de src (dest[i] = src[j]).
+	•	 ◦	On avance d'une case dans le train (i++) et d'une case dans les wagons à ajouter (j++), et on recommence la photocopie jusqu'à ce que la source soit vide.
+	•	 •	Le panneau de fin (La clôture) : Comme on a écrasé l'ancien panneau \0 de dest pour y coller nos nouveaux wagons, notre grand train n'a plus de fin ! Il faut absolument rajouter dest[i] = '\0' en sortant de la boucle pour refermer proprement la chaîne. Autrement, l'ordinateur lira la mémoire à l'infini.
+	•	 •	Le danger caché (Le Buffer Overflow) : La fonction strcat est "aveugle". Elle part du principe mathématique que la zone mémoire de dest a été prévue assez grande pour accueillir l'ancienne chaîne ET la nouvelle. Si la boîte dest est trop petite, les wagons vont dérailler et écraser le reste de la mémoire de l'ordinateur (Segmentation Fault).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex03 ft_strncat
+Le but : Coller au maximum nb caractères de la chaîne src à la fin de la chaîne dest. La fonction repère la fin de dest, puis utilise un système de décalage (i + j) pour ajouter les caractères de src sans perdre sa position de base. Elle ajoute toujours un \0 final.
+
+char	*ft_strncat(char *dest, char *src, unsigned int nb)
+{
+	unsigned int	i;
+	unsigned int	j;
+
+	i = 0;
+	// 1. On cherche la fin de la chaîne dest
+	while (dest[i] != '\0')
+	{
+		i++;
+	}
+	j = 0;
+	// 2. On concatène src à la suite, dans la limite de nb
+	while (src[j] != '\0' && j < nb)
+	{
+		dest[i + j] = src[j];
+		j++;
+	}
+	// 3. On ferme impérativement la chaîne
+	dest[i + j] = '\0';
+	// 4. On retourne la destination
+	return (dest);
+
+La logique à retenir pour la fiche :
+	•	 •	L'ancre et le pas (i + j) : C'est la grande force de ton code.
+	•	 ◦	i agit comme une ancre. Il mémorise exactement où se trouvait l'ancien \0 de dest (le point d'attache de notre train). Il ne bougera plus jamais.
+	•	 ◦	j agit comme le pas qui avance.
+	•	 ◦	Quand j = 0, on écrit sur dest[i + 0] (le point d'attache).
+	•	 ◦	Quand j = 1, on écrit sur dest[i + 1] (une case plus loin), etc.
+	•	 •	La fermeture propre (dest[i + j] = '\0') : Quand la boucle s'arrête (soit parce qu'on a lu tout src, soit parce qu'on a atteint nb), l'index i + j pointe exactement sur la case vide qui suit le dernier caractère qu'on vient de copier. C'est l'endroit parfait pour déposer le panneau de fin !
+	•	 •	La sécurité du quota : La condition j < nb garantit qu'on ne copiera jamais plus de nb caractères. Mais attention, cela n'empêche pas un crash si la zone mémoire totale de dest est trop petite pour accueillir ces nb nouveaux caractères.
+
+Chapitre VI : ex04 ft_strstr
+Le but : Chercher la première apparition de la chaîne to_find (l'aiguille) à l'intérieur de la chaîne str (la meule de foin).
+	•	 •	Si on trouve le mot complet, on renvoie l'adresse (le pointeur) du premier caractère de ce mot dans str.
+	•	 •	Si on ne trouve rien du tout, on renvoie 0 (qui équivaut à NULL).
+	•	 •	Règle de sécurité : Si le mot à chercher est vide (""), la fonction doit renvoyer la chaîne str complète.
+char	*ft_strstr(char *str, char *to_find)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	if (to_find[0] == '\0')
+	{
+		return (str);
+	}
+	while (str[i] != '\0')
+	{
+		j = 0;
+		while (to_find[j] != '\0' && str[i + j] == to_find[j])
+		{
+			j++;
+		}
+		if (to_find[j] == '\0')
+		{
+			return (&str[i]);
+		}
+		i++;
+	}
+	return (0);
+}
+
+
+
+
+La logique à retenir pour la fiche :
+Pour comprendre cette fonction, imagine que tu lis un livre en cherchant le mot "Chat".
+	•	 •	L'index principal (i) : C'est ton doigt de la main gauche qui suit le texte ligne par ligne, lettre par lettre. C'est ton point d'ancrage.
+	•	 •	L'index d'anticipation (j) : C'est ton doigt de la main droite. Quand ton doigt gauche (i) tombe sur la lettre 'C', ton doigt droit (j) prend le relais et regarde les lettres suivantes (str[i + j]) pour voir si c'est bien "h", puis "a", puis "t".
+	•	 •	La victoire (if (to_find[j] == '\0')) : Si le doigt droit réussit à lire tout le mot à chercher jusqu'au panneau de fin \0, bingo ! L'ordinateur n'a plus qu'à renvoyer l'adresse où ton doigt gauche est resté posé (&str[i]).
+	•	 •	L'échec de la correspondance : Si pendant l'anticipation, une lettre ne correspond pas (exemple : on lit "Char" au lieu de "Chat"), la boucle while interne s'arrête. Le if échoue, et on fait simplement i++. Ton doigt gauche avance d'une case, et on recommence la recherche.
+
+
+
+
+
+
+
+
+
+
+
+Chapitre VI : ex05 ft_strlcat
+Le but : Coller src à la fin de dest de manière 100% sécurisée.
+	•	 •	On lui donne la taille totale de la boîte de destination (size).
+	•	 •	Elle copie le maximum de caractères possible en gardant toujours la toute dernière place pour le panneau de fin \0.
+	•	 •	Règle d'or : Elle renvoie toujours un nombre (un entier) qui correspond à la taille totale de la chaîne qu'elle voulait créer (longueur initiale de dest + longueur de src).
+unsigned int	ft_strlcat(char *dest, char *src, unsigned int size)
+{
+	unsigned int	i;
+	unsigned int	j;
+	unsigned int	k;
+
+	i = 0;
+	j = 0;
+	k = 0;
+	while (dest[i] != '\0' && i < size)
+	{
+		i++;
+	}
+	while (src[j] != '\0')
+	{
+		j++;
+	}
+	if (i == size)
+		return (size + j);
+	while (src[k] != '\0' && (i + k) < (size - 1))
+	{
+		dest[i + k] = src[k];
+		k++;
+	}
+	dest[i + k] = '\0';
+	return (i + j);
+}
+
+La logique à retenir pour la fiche :
+Reprenons notre train de marchandises, mais cette fois-ci, la gare a une taille physique maximale (size).
+	•	 •	Le calcul des tailles (L'étape 1 et 2) : Avant de faire quoi que ce soit, le chef de gare mesure la longueur du train actuel (dest_len) et la longueur des wagons qu'on veut ajouter (src_len).
+	•	 •	Le piège de la gare trop petite (L'étape 3) : Que se passe-t-il si le boss nous dit "La gare fait 5 mètres de long (size = 5)", mais que notre train actuel fait déjà 10 mètres (dest_len = 10) ? C'est une erreur de conception ! Dans ce cas, on ne copie rien, et on renvoie size + src_len pour dire au programmeur : "Eh, ton calcul de taille est complètement faux !".
+	•	 •	L'assemblage ultra-sécurisé (L'étape 4) : Si tout va bien, on utilise la technique du décalage (dest_len + j) que tu as brillamment utilisée pour strncat. Mais regarde bien la condition : (dest_len + j) < (size - 1). On s'assure de ne jamais dépasser la taille totale de la gare, moins une petite place de parking réservée pour notre panneau de fin.
+	•	 •	Le retour magique : Pourquoi renvoyer dest_len + src_len ? Si le programmeur reçoit un nombre qui est plus grand ou égal à son size, il sait immédiatement que son mot a été coupé à la fin (tronqué) pour éviter un crash. C'est un système d'alerte génial !
+
+
+
+TimesNewRomanPSMT
+
+Chapitre IV : ex00 ft_strlen
+Le but : Compter le nombre de caractères présents dans une chaîne (le "string length"), sans compter le caractère nul (\0) final.
+
+int	ft_strlen(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+		i++;
+	return (i);
+}
+
+
+
+
+La logique à retenir pour ta fiche :
+	•	•	Le Pointeur (char *str) : Quand tu reçois char *str, tu reçois en fait l'adresse de la toute première boîte (le premier caractère).
+	•	•	Le Panneau "Terminus" (\0) : En C, l'ordinateur ne sait pas "par magie" où s'arrête une phrase. Il lit la mémoire en continu. On place donc un \0 (caractère nul, valeur ASCII 0) à la fin pour dire : "C'est fini, ne lis pas plus loin".
+	•	•	La Mécanique du Compteur :
+	1.	 1.	On initialise i à 0.
+	2.	 2.	On regarde le contenu de la boîte str[i].
+	3.	 3.	Si ce n'est pas \0, on fait i++ (on passe à la boîte suivante) et on recommence.
+	4.	 4.	Dès qu'on voit le \0, on s'arrête.
+	•	•	Le Résultat : La valeur finale de i correspond exactement au nombre de caractères valides avant le \0. Si la chaîne est "Hello", les index sont 0, 1, 2, 3, 4. Arrivé à l'index 5, on trouve le \0, on s'arrête, et on renvoie 5.
+
+Chapitre V : ex01 ft_putstr
+Le but : Afficher une chaîne de caractères (string) sur la sortie standard. Contrairement à putchar qui n'affiche qu'une lettre, putstr fait défiler toute la phrase jusqu'au bout.
+
+void	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+}
+
+
+
+La logique à retenir pour la fiche :
+	•	•	Le Pointeur (char *str) : C'est la "clé" du premier tiroir de la commode. str contient l'adresse mémoire du premier caractère (ex: 'H').
+	•	•	La boucle de lecture : On utilise l'index i pour ouvrir les tiroirs les uns après les autres (str[0], str[1], etc.).
+	•	•	L'adresse pour write (&str[i]) : C'est le point technique crucial. La fonction write ne veut pas la valeur (la lettre), elle veut l'adresse (le numéro du tiroir).
+	•	•	str[i] est la lettre (ex: 'e').
+	•	•	&str[i] est l'endroit où 'e' est rangé.
+	•	•	Le Panneau Stop (\0) : La boucle s'arrête net dès qu'elle croise le caractère nul. C'est ce qui évite que write n'affiche des symboles bizarres (ce qu'on appelle de la "garbage memory") qui traîneraient après ton texte.
+
+
+
+
+Chapitre VI : ex02 ft_putnbr
+Le but : Afficher un nombre entier (int) passé en paramètre sur la sortie standard.
+	•	•	Contrainte : Gérer les nombres positifs, négatifs, et le cas critique du "Minimum Int" (-2147483648).
+#include <unistd.h>
+
+void	ft_putchar(char c)
+{
+	write(1, &c, 1);
+}
+
+void	ft_putnbr(int nb)
+{
+	if (nb == -2147483648)
+	{
+		write(1, "-2147483648", 11);
+		return ;
+	}
+	if (nb < 0)
+	{
+		ft_putchar('-');
+		nb = -nb;
+	}
+	if (nb >= 10)
+		ft_putnbr(nb / 10);
+	ft_putchar((nb % 10) + '0');
+}
+La logique à retenir pour ta fiche :
+	•	•	Le Cas "Hardcore" (-2147483648) : En C, un int va de −2147483648 à 2147483647. Si tu essaies de transformer le minimum en positif (n = -n), ça dépasse la limite haute (Overflow) et ton code plante. On le gère donc avec un if spécifique.
+	•	•	La Récursion (L'astuce magique) : * Si tu as 42, tu ne peux pas afficher 4 tout de suite car tu ne sais pas combien de chiffres il y a.
+	•	•	En faisant ft_putnbr(n / 10), la fonction s'appelle elle-même avec 4.
+	•	•	Elle descend jusqu'à ce qu'il ne reste qu'un seul chiffre, l'affiche, puis "remonte" pour afficher les suivants.
+	•	•	La conversion ASCII : (n % 10) + '0'.
+	•	•	n % 10 isole le dernier chiffre (ex: 42 % 10 = 2).
+	•	•	+ '0' (ou + 48) transforme le chiffre 2 en caractère '2' pour que write puisse le lire.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Chapitre VII : ex03 ft_atoi
+Le but : Convertir le début d'une chaîne de caractères en un entier (int).
+	•	•	On ignore les "white spaces" au début (espaces, tabulations, etc.).
+	•	•	On gère une suite de signes + et -. Un nombre impair de - rend le résultat négatif.
+	•	•	Dès qu'on tombe sur un chiffre, on commence le calcul.
+	•	•	Dès qu'on tombe sur autre chose qu'un chiffre après avoir commencé, on s'arrête et on renvoie le résultat.
+
+
+
+
+
+
+
+
+
+
+
+
+int	ft_atoi(char *str)
+{
+	int	i;
+	int	sign;
+	int	result;
+
+	i = 0;
+	sign = 1;
+	result = 0;
+	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	while (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign *= -1;
+		i++;
+	}
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		result = (result * 10) + (str[i] - '0');
+		i++;
+	}
+	return (result * sign);
+}
+
+La logique à retenir pour la fiche :
+	•	•	Le saut des "White Spaces" : Dans la table ASCII, les caractères de contrôle (tabulation, saut de ligne, etc.) se suivent de 9 à 13. L'espace est à 32. On les ignore car ils ne font pas partie du nombre.
+	•	•	La valse des signes : C'est le piège classique de la Piscine. On ne regarde pas juste le dernier signe, on les traite tous.
+	•	•	--42 devient 42.
+	•	•	---42 devient -42.
+	•	•	Astuce : On multiplie sign par -1 à chaque fois qu'on voit un -. S'il y en a un nombre pair, sign redevient 1 (positif).
+	•	•	La formule magique : (result * 10) + (c - '0')
+	•	•	Imagine que tu as déjà 4 et que tu lis 2.
+	•	•	Tu fais 4 * 10 pour décaler le 4 vers les dizaines (40).
+	•	•	Tu ajoutes le 2 (40+2=42).
+	•	•	Le -'0' transforme le caractère ASCII '2' (50) en chiffre mathématique 2.
+	•	•	L'arrêt brutal : Si la chaîne est " ---42abc5", la fonction renvoie -42. Elle s'arrête dès qu'elle voit le 'a'. Elle n'ira jamais chercher le 5 plus loin.
+
+
+C06
+Chapitre V : ex01 ft_print_params
+Le but : Afficher tous les arguments reçus sur la ligne de commande, chacun sur une nouvelle ligne.
+	•	•	Important : On ne doit pas afficher le nom du programme lui-même (qui est toujours l'argument 0). On commence donc à l'index 1.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include <unistd.h>
+
+void	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+}
+
+int	main(int argc, char *argv[])
+{
+	// (void)argc; // Astuce pour éviter l'erreur "unused parameter"
+	
+	// On affiche uniquement le premier élément du tableau
+	ft_putstr(argv[0]);
+	write(1, "\n", 1);
+	return (0);
+}
+
+
+La logique à retenir pour ta fiche :
+	•	•	int argc (Argument Count) : C'est un entier qui te dit combien de mots ont été tapés dans le terminal.
+	•	•	Si tu tapes ./a.out hello world, argc vaut 3.
+	•	•	char **argv (Argument Vector) : C'est un tableau de chaînes de caractères (un pointeur de pointeur). Chaque case argv[i] contient l'adresse d'un des mots tapés.
+	•	•	argv[0] = ./a.out
+	•	•	argv[1] = hello
+	•	•	argv[2] = world
+	•	•	Le décalage à 1 : Le sujet demande d'afficher les paramètres. Le nom du programme (argv[0]) n'étant pas un paramètre utilisateur, on initialise notre boucle à i = 1.
+	•	•	La modularité : Utiliser ta fonction ft_putstr à l'intérieur du main rend ton code beaucoup plus propre et lisible. C'est ce qu'on attend de toi dans la Piscine : réutiliser tes outils !
+
+
+Chapitre V : ex01 ft_print_params
+Le but : Afficher tous les arguments reçus sur la ligne de commande, chacun sur une nouvelle ligne, en ignorant le nom du programme lui-même.
+#include <unistd.h>
+
+void	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+}
+
+int	main(int argc, char *argv[])
+{
+	int	i;
+
+	// On commence à 1 car argv[0] est TOUJOURS le nom du programme
+	i = 1;
+	
+	while (i < argc)
+	{
+		ft_putstr(argv[i]); 
+		write(1, "\n", 1);   
+		i++;
+	}
+	return (0);
+}
+
+
+
+
+
+
+
+
+
+La logique à retenir pour ta fiche :
+	•	•	argc (Argument Count) : C'est un entier qui compte le nombre total de mots sur ta ligne de commande. Si tu tapes ./a.out un deux, argc vaut 3.
+	•	•	argv (Argument Vector) : C'est un tableau de chaînes de caractères (des pointeurs). Chaque case contient un des mots de la commande.
+	•	•	argv[0] = "./a.out" (Le nom du fichier)
+	•	•	argv[1] = "un" (Le premier paramètre)
+	•	•	argv[2] = "deux" (Le deuxième paramètre)
+	•	•	Pourquoi i = 1 ? : Le sujet demande d'afficher les paramètres. Comme argv[0] est le nom du programme et non un paramètre utilisateur, on commence la boucle à l'index 1.
+	•	•	La condition i < argc : C'est la limite de sécurité. Comme les index commencent à 0, le dernier argument est toujours à l'index argc - 1. Si on essaie de lire argv[argc], on tombe dans le vide (ou sur un pointeur NULL), ce qui fait planter le programme.
+
+
+
+
+
+Chapitre VI : ex02 ft_rev_params
+Le but : Afficher tous les arguments reçus sur la ligne de commande dans l'ordre inverse (du dernier au premier), en ignorant toujours le nom du programme (argv[0]).
+#include <unistd.h>
+
+void	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+}
+
+int	main(int argc, char *argv[])
+{
+	int	i;
+
+	
+	i = argc - 1;
+	
+	
+	while (i > 0)
+	{
+		ft_putstr(argv[i]);
+		write(1, "\n", 1);
+		i--; 
+	}
+	return (0);
+}             
+La logique à retenir pour la fiche :
+	•	•	Le point de départ (argc - 1) : C'est le piège classique. Si tu as 3 arguments (incluant le nom du programme), argc vaut 3. Tes index sont 0, 1, 2. Le dernier est donc bien 3 - 1 = 2.
+	•	•	La condition d'arrêt (i > 0) : On veut afficher les paramètres, mais pas le nom du programme (argv[0]). La boucle s'arrête donc juste avant d'atteindre l'index 0.
+	•	•	Le sens de la marche (i--) : Au lieu d'avancer dans le tableau, on décrémente l'index pour remonter vers le début.
+	•	•	La sécurité : Si aucun paramètre n'est passé (seulement ./a.out), argc vaut 1. i devient 0. La condition while (0 > 0) est fausse dès le début, le programme ne fait rien et s'arrête proprement. C'est le comportement attendu.
+
